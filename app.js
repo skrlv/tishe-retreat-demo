@@ -83,7 +83,7 @@ $('edit-estimate').addEventListener('click', () => { openers.set(estimateDialog,
 function updateStayPreview() {
   try {
     const stay = calculateStay({ arrival: arrival.value, departure: departure.value, guests: guests.value, roomId: roomSelect.value });
-    $('stay-preview').textContent = `${stay.nights} ${plural(stay.nights, 'ночь', 'ночи', 'ночей')} · ${stay.guests} ${plural(stay.guests, 'гость', 'гостя', 'гостей')} · ${money(stay.total)} за дом`;
+    $('stay-preview').textContent = `${stay.nights} ${plural(stay.nights, 'ночь', 'ночи', 'ночей')}, ${stay.guests} ${plural(stay.guests, 'гость', 'гостя', 'гостей')}, ${money(stay.total)} за дом`;
   } catch {
     $('stay-preview').textContent = 'Выберите подходящие даты, дом и количество гостей.';
   }
@@ -151,3 +151,30 @@ function queueReadingProgress() {
 addEventListener('scroll', queueReadingProgress, { passive: true });
 addEventListener('resize', queueReadingProgress);
 updateReadingProgress();
+
+const menuToggle = document.querySelector('.menu-toggle');
+const header = document.querySelector('.header');
+const navigation = document.getElementById('main-nav');
+const narrowHeader = matchMedia('(max-width: 850px)');
+
+function setMenuOpen(open) {
+  navigation.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
+
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('click', event => {
+  if (!header.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+narrowHeader.addEventListener('change', () => setMenuOpen(false));

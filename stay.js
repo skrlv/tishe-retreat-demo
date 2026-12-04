@@ -31,7 +31,7 @@ export function calculateStay({ arrival, departure, guests, roomId, today = loca
   if (nights > 30) throw new Error('Для демонстрационного расчёта выберите от 1 до 30 ночей.');
   const count = Number(guests);
   if (!Number.isInteger(count) || count < 1 || count > 4) throw new Error('Выберите от 1 до 4 гостей.');
-  if (count > room.capacity) throw new Error(`«${room.title}» рассчитан максимум на ${room.capacity} гостей. Для 3–4 гостей выберите Большой дом.`);
+  if (count > room.capacity) throw new Error(`«${room.title}» рассчитан максимум на ${room.capacity} гостей. Для трёх или четырёх гостей выберите Большой дом.`);
   return { roomId, room, arrival, departure, guests: count, nights, rate: room.rate, total: nights * room.rate };
 }
 export const money = value => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(value);
