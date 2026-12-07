@@ -124,19 +124,6 @@ for (const [index, tab] of rhythmTabs.entries()) {
 document.querySelector('.rhythm-tabs').hidden = false;
 selectRhythm('morning');
 
-// Motion never gates content: targets are visible before the optional entrance plays.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-revealed');
-      reveal.unobserve(entry.target);
-    }
-  }, { threshold: 0.12 });
-  for (const target of document.querySelectorAll('.intro, .section-head, .room-card, .ritual-content, .gallery figure, .gallery-quote, .faq-list, .closing h2')) reveal.observe(target);
-  reducedMotion.addEventListener('change', event => { if (event.matches) reveal.disconnect(); });
-}
 let progressQueued = false;
 function updateReadingProgress() {
   const max = document.documentElement.scrollHeight - innerHeight;
