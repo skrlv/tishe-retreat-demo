@@ -10,8 +10,8 @@
   <meta name="description" content="«Тише». Концепция северного ретрита. Дома среди природы, прогулки без маршрута и немного времени для себя. Демонстрационный сайт для портфолио.">
   <title>ТИШЕ. Ближе к природе, ближе к себе</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=61606303e">
-  <script type="module" src="app.js?v=d8f685d67"></script>
-  <link rel="stylesheet" href="assets/editorial.css?v=ac58edffa">
+  <script type="module" src="app.js?v=a725b1f3f"></script>
+  <link rel="stylesheet" href="assets/editorial.css?v=42e71affa">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -29,6 +29,12 @@
       <h1 id="hero-title">Дома<br><em>у леса</em><br>и воды.</h1>
       <p>Дом для двоих или четверых, тропы среди сосен и тихие завтраки у воды.</p>
       <a href="#stays">Выбрать свой дом <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></a>
+    </div>
+    <div class="retreat-chart" role="group" aria-label="Схема прогулки, выбрать вид">
+      <canvas width="680" height="248" aria-hidden="true"></canvas>
+      <button type="button" data-stop="lake" aria-pressed="true">Берег</button>
+      <button type="button" data-stop="trees" aria-pressed="false">Лес</button>
+      <button type="button" data-stop="house" aria-pressed="false">Дом</button>
     </div>
     <figure class="retreat-album">
       <div class="retreat-window"><picture data-view-picture="lake" aria-hidden="false">

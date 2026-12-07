@@ -200,5 +200,36 @@ for (const control of viewButtons) {
     }
     viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === control)));
     $('retreat-caption').textContent = viewNames[key];
+    for (const stop of chartStops) stop.setAttribute('aria-pressed', String(stop.dataset.stop === key));
   });
+}
+
+const chartStops = [...document.querySelectorAll('[data-stop]')];
+for (const stop of chartStops) {
+  stop.addEventListener('click', () => viewButtons.find(button => button.dataset.view === stop.dataset.stop)?.click());
+}
+
+// The field map is schematic. All selection works independently of the canvas.
+const chart = document.querySelector('.retreat-chart canvas');
+const pen = chart.getContext('2d');
+if (pen) {
+  pen.fillStyle = '#e4e3c8';
+  pen.fillRect(0, 0, 680, 248);
+  pen.lineWidth = 1.2;
+  pen.strokeStyle = '#9eab86';
+  for (let ring = 0; ring < 39; ring++) {
+    pen.beginPath();
+    for (let x = -4; x <= 684; x += 4) {
+      const y = ring * 12 - 105 + 39 * Math.sin(x/105 + ring*.09) + 16 * Math.sin(x/49 - ring*.09);
+      if (x === -4) pen.moveTo(x, y); else pen.lineTo(x, y);
+    }
+    pen.stroke();
+  }
+  pen.fillStyle = '#91b6a0';
+  pen.beginPath(); pen.moveTo(0,56);
+  pen.bezierCurveTo(110,34,65,106,136,130); pen.bezierCurveTo(199,151,159,211,250,248);
+  pen.lineTo(0,248); pen.closePath(); pen.fill();
+  pen.beginPath(); pen.moveTo(129,162); pen.bezierCurveTo(241,201,196,59,353,84);
+  pen.bezierCurveTo(431,95,472,171,544,145); pen.strokeStyle='#475d49'; pen.lineWidth=3;
+  pen.setLineDash([7,5]); pen.stroke();
 }
