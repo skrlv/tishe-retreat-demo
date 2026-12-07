@@ -23,7 +23,10 @@
 </header>
 <main id="main">
   <section class="retreat-cover" data-enter aria-labelledby="hero-title">
-    <img src="assets/lake-cover-920.webp" srcset="assets/lake-cover-540.webp 540w, assets/lake-cover-920.webp 920w, assets/lake-cover-1360.webp 1360w, assets/lake-cover-1680.webp 1680w" sizes="100vw" alt="Горное озеро, сосны и деревянный причал у берега" width="1920" height="1280" fetchpriority="high">
+    <picture>
+      <source media="(max-width: 540px) and (max-aspect-ratio: 3/4)" srcset="assets/lake-cover-portrait-480.webp 480w, assets/lake-cover-portrait-680.webp 680w, assets/lake-cover-portrait-728.webp 728w" sizes="max(100vw, clamp(342px, calc(65svh - 44px), 520px))">
+      <img src="assets/lake-cover-920.webp" srcset="assets/lake-cover-540.webp 540w, assets/lake-cover-920.webp 920w, assets/lake-cover-1360.webp 1360w, assets/lake-cover-1680.webp 1680w" sizes="max(100vw, clamp(855px, calc(150svh - 117px), 1380px))" alt="Горное озеро, сосны и деревянный причал у берега" width="1920" height="1280" fetchpriority="high">
+    </picture>
     <div class="retreat-cover-text">
       <h1 id="hero-title">Дома у леса<br><em>и воды.</em></h1>
       <p>Три дома для отдыха вдвоём или вчетвером. Выберите дом и рассчитайте стоимость поездки.</p>
