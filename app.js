@@ -94,7 +94,16 @@ updateStayPreview();
 // All three stories remain readable without JavaScript. Tabs enhance the layout only.
 const rhythmTabs = [...document.querySelectorAll('[data-rhythm]')];
 const rhythmPanels = [...document.querySelectorAll('[data-rhythm-panel]')];
+const rhythmPhotos = {
+  morning: ['forest.jpg', 'Солнечные лучи сквозь деревья'],
+  day: ['lake.jpg', 'Лесной берег озера'],
+  evening: ['suite.jpg', 'Уютная комната для вечернего отдыха'],
+};
 function selectRhythm(key, moveFocus = false) {
+  const image = document.querySelector('.rituals > img');
+  const [photo, description] = rhythmPhotos[key];
+  image.src = './assets/' + photo;
+  image.alt = description;
   for (const tab of rhythmTabs) {
     const active = tab.dataset.rhythm === key;
     tab.setAttribute('aria-selected', String(active));
@@ -165,3 +174,31 @@ document.addEventListener('keydown', event => {
   }
 });
 narrowHeader.addEventListener('change', () => setMenuOpen(false));
+
+const views = [...document.querySelectorAll('[data-view-picture]')];
+const viewNames = { lake: 'У берега озера', trees: 'Среди деревьев', house: 'Лесной дом' };
+const viewButtons = [...document.querySelectorAll('[data-view]')];
+let requestedView = 'lake';
+for (const control of viewButtons) {
+  control.addEventListener('click', async () => {
+    const key = control.dataset.view;
+    requestedView = key;
+    if (control.getAttribute('aria-pressed') === 'true') return;
+    const picture = views.find(view => view.dataset.viewPicture === key);
+    try {
+      await picture.querySelector('img').decode();
+    } catch {
+      if (requestedView === key) $('retreat-caption').textContent = 'Не удалось загрузить фото';
+      return;
+    }
+    if (requestedView !== key) return;
+    for (const view of views) {
+      const outgoing = view !== picture && view.getAttribute('aria-hidden') === 'false';
+      view.toggleAttribute('data-underlay', outgoing);
+      view.toggleAttribute('data-entering', view === picture);
+      view.setAttribute('aria-hidden', String(view !== picture));
+    }
+    viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === control)));
+    $('retreat-caption').textContent = viewNames[key];
+  });
+}

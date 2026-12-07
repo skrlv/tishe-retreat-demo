@@ -10,7 +10,8 @@
   <meta name="description" content="«Тише». Концепция северного ретрита. Дома среди природы, прогулки без маршрута и немного времени для себя. Демонстрационный сайт для портфолио.">
   <title>ТИШЕ. Ближе к природе, ближе к себе</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=61606303e">
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=d8f685d67"></script>
+  <link rel="stylesheet" href="assets/editorial.css?v=ac58edffa">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -22,16 +23,30 @@
   <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню" hidden><svg class="ui-icon toggle-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#menu"/></svg><svg class="ui-icon toggle-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#close"/></svg></button>
 </header>
 <main id="main">
-  <section class="retreat-cover" data-enter aria-labelledby="hero-title">
-    <picture>
-      <source media="(max-width: 540px) and (max-aspect-ratio: 3/4)" srcset="assets/lake-cover-portrait-480.webp 480w, assets/lake-cover-portrait-680.webp 680w, assets/lake-cover-portrait-728.webp 728w" sizes="max(100vw, clamp(342px, calc(65svh - 44px), 520px))">
-      <img src="assets/lake-cover-920.webp" srcset="assets/lake-cover-540.webp 540w, assets/lake-cover-920.webp 920w, assets/lake-cover-1360.webp 1360w, assets/lake-cover-1680.webp 1680w" sizes="max(100vw, clamp(855px, calc(150svh - 117px), 1380px))" alt="Горное озеро, сосны и деревянный причал у берега" width="1920" height="1280" fetchpriority="high">
-    </picture>
+  <section class="retreat-cover" aria-labelledby="hero-title">
     <div class="retreat-cover-text">
-      <h1 id="hero-title">Дома у леса<br><em>и воды.</em></h1>
-      <p>Три дома для отдыха вдвоём или вчетвером. Выберите дом и рассчитайте стоимость поездки.</p>
+      <span class="retreat-imprint">Загородный отдых · Три дома</span>
+      <h1 id="hero-title">Дома<br><em>у леса</em><br>и воды.</h1>
+      <p>Дом для двоих или четверых, тропы среди сосен и тихие завтраки у воды.</p>
       <a href="#stays">Выбрать свой дом <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></a>
     </div>
+    <figure class="retreat-album">
+      <div class="retreat-window"><picture data-view-picture="lake" aria-hidden="false">
+      <source media="(max-width: 540px) and (max-aspect-ratio: 3/4)" srcset="assets/lake-cover-portrait-480.webp 480w, assets/lake-cover-portrait-680.webp 680w, assets/lake-cover-portrait-728.webp 728w" sizes="(max-width: 740px) 90vw, 53vw">
+      <img src="assets/lake-cover-920.webp" srcset="assets/lake-cover-540.webp 540w, assets/lake-cover-920.webp 920w, assets/lake-cover-1360.webp 1360w, assets/lake-cover-1680.webp 1680w" sizes="(max-width: 740px) 90vw, 53vw" alt="Горное озеро, сосны и деревянный причал у берега" width="1920" height="1280" fetchpriority="high">
+    </picture>
+        <picture data-view-picture="trees" aria-hidden="true"><img src="assets/forest.jpg" alt="Лесная тропа в солнечном свете" width="1100" height="733" loading="lazy"></picture>
+        <picture data-view-picture="house" aria-hidden="true"><img src="assets/cabin.jpg" alt="Деревянный дом в окружении деревьев" width="1100" height="733" loading="lazy"></picture>
+      </div>
+      <figcaption>
+        <span id="retreat-caption">У берега озера</span>
+        <div class="retreat-views" role="group" aria-label="Фотографии места">
+          <button type="button" data-view="lake" aria-pressed="true">Берег</button>
+          <button type="button" data-view="trees" aria-pressed="false">Лес</button>
+          <button type="button" data-view="house" aria-pressed="false">Дом</button>
+        </div>
+      </figcaption>
+    </figure>
   </section>
   <section class="plan" id="plan" aria-labelledby="plan-title">
     <div class="plan-heading"><span class="eyebrow">ПЛАН ПОЕЗДКИ</span><h2 id="plan-title">Даты <em>поездки</em></h2></div>
